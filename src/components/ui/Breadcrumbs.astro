@@ -1,0 +1,11 @@
+---
+const { items = [] } = Astro.props;
+---
+<nav class="text-sm breadcrumbs" aria-label="Breadcrumb">
+  <ul class="flex gap-2 items-center">
+    <li><a href="/">Главная</a></li>
+    {items.map(item => (
+      <li><a href={item.href} class="hover:underline">{item.name}</a></li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+const breadcrumbs = [{ name: 'Главная', url: '/' }, { name: 'Кухни', url: '/kuhni/' }];
+---
+<Layout title="Кухни — Категории" description="Категории кухонь на заказ" {breadcrumbs}>
+  <Breadcrumbs items={breadcrumbs} />
+  <h1 class="text-2xl font-bold" data-i18n="kuhni.title">Категории кухонь</h1>
+  <p class="mt-2" data-i18n="kuhni.intro">Выберите подходящую конфигурацию кухни.</p>
+  <ul class="list-disc ml-6 mt-4">
+    <li><a href="/kuhni/uglovye/" class="link" data-i18n="cat.corner">Угловые</a></li>
+    <li><a href="/kuhni/p-obraznye/" class="link" data-i18n="cat.p">П‑образные</a></li>
+    <li><a href="/kuhni/s-ostrovom/" class="link" data-i18n="cat.island">С островом</a></li>
+  </ul>
+</Layout>

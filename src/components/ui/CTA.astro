@@ -1,0 +1,11 @@
+---
+const { text='Закажите замер и получите 3D-проект', phone='+7 (3952) 000-000' } = Astro.props;
+---
+<section class="py-8 bg-primary/5">
+  <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+    <div class="text-lg font-medium">{text}</div>
+    <div class="mt-4 md:mt-0">
+      <a class="btn btn-primary" href={"tel:" + phone}>Позвонить: {phone}</a>
+    </div>
+  </div>
+</section>

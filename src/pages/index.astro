@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MiniGame from '../components/MiniGame.jsx';
+import ContactForm from '../components/ContactForm.jsx';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+const breadcrumbs = [{ name: 'Главная', url: '/' }];
+---
+<Layout title="Кухни на заказ — Иркутск" description="Изготовление кухонь на заказ в Иркутске" {breadcrumbs}>
+  <Breadcrumbs items={breadcrumbs} />
+  <section class="mb-6 grid md:grid-cols-2 gap-6 items-center">
+    <div>
+      <h1 class="text-3xl font-bold" data-i18n="hero.title">Кухни на заказ — Иркутск</h1>
+      <p class="mt-2 text-lg" data-i18n="hero.subtitle">Индивидуальные проекты, замер, изготовление и установка.</p>
+      <a class="btn btn-primary mt-4" href="#contact" data-i18n="hero.cta">Заказать замер</a>
+    </div>
+    <div>
+      <img src="/images/placeholder1.svg" alt="Пример кухни" class="hero-img w-full" />
+    </div>
+  </section>
+
+  <section id="kuhni" class="mb-6">
+    <h2 class="text-2xl font-semibold" data-i18n="sections.categories">Категории кухонь</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+      <article class="card card-compact bg-white shadow">
+        <figure><img src="/images/placeholder2.svg" alt="Угловые кухни" class="card-img" /></figure>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="cat.corner">Угловые кухни</h3>
+          <p data-i18n="cat.corner.desc">Оптимальное использование пространства для малогабаритных кухонь.</p>
+          <a href="/kuhni/uglovye/" class="btn btn-sm btn-ghost mt-2" data-i18n="more">Подробнее</a>
+        </div>
+      </article>
+      <article class="card card-compact bg-white shadow">
+        <figure><img src="/images/placeholder3.svg" alt="П-образные кухни" class="card-img" /></figure>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="cat.p">П‑образные</h3>
+          <p data-i18n="cat.p.desc">Максимальная вместимость и удобная планировка.</p>
+          <a href="/kuhni/p-obraznye/" class="btn btn-sm btn-ghost mt-2" data-i18n="more">Подробнее</a>
+        </div>
+      </article>
+      <article class="card card-compact bg-white shadow">
+        <figure><img src="/images/placeholder4.svg" alt="Кухня с островом" class="card-img" /></figure>
+        <div class="card-body">
+          <h3 class="card-title" data-i18n="cat.island">С островом</h3>
+          <p data-i18n="cat.island.desc">Стильное решение для открытой планировки.</p>
+          <a href="/kuhni/s-ostrovom/" class="btn btn-sm btn-ghost mt-2" data-i18n="more">Подробнее</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="portfolio" class="mb-6">
+    <h2 class="text-2xl font-semibold" data-i18n="sections.portfolio">Портфолио</h2>
+    <p class="mt-2" data-i18n="portfolio.desc">Здесь будут реальные фото работ — сейчас заглушки.</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+      <img src="/images/placeholder5.svg" alt="Работа 1" class="w-full rounded" />
+      <img src="/images/placeholder6.svg" alt="Работа 2" class="w-full rounded" />
+      <img src="/images/placeholder7.svg" alt="Работа 3" class="w-full rounded" />
+      <img src="/images/placeholder8.svg" alt="Работа 4" class="w-full rounded" />
+    </div>
+  </section>
+
+  <section id="contact" class="mb-6">
+    <h2 class="text-2xl font-semibold" data-i18n="sections.contact">Заказать</h2>
+    <div class="grid md:grid-cols-2 gap-4 mt-4">
+      <div>
+        <ContactForm client:load webhookUrl="" />
+      </div>
+      <div>
+        <MiniGame client:load onSelect={(sel)=>alert('Вы выбрали: '+sel.color+' / '+sel.material)} />
+      </div>
+    </div>
+  </section>
+</Layout>

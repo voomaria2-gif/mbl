@@ -1,0 +1,11 @@
+---
+const { images = [] } = Astro.props;
+---
+<div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+  {images.map(img => (
+    <figure class="overflow-hidden rounded-md">
+      <img src={img.src} alt={img.alt} class="w-full h-48 object-cover" />
+      {img.caption ? <figcaption class="text-xs p-2">{img.caption}</figcaption> : null}
+    </figure>
+  ))}
+</div>

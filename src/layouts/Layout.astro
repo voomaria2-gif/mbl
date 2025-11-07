@@ -1,0 +1,82 @@
+---
+import "../styles.css";
+const { title = "Кухни на заказ — Иркутск", description = "Купить кухню на заказ в Иркутске. Изготовление, доставка, замер.", breadcrumbs = [] } = Astro.props;
+const canonical = Astro.props.canonical || Astro.site || '';
+const breadcrumbsList = Array.isArray(breadcrumbs) ? breadcrumbs : [];
+---
+<!doctype html>
+<html lang="ru" data-lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Кухни на заказ — Иркутск",
+      "url": canonical || "https://example.com"
+    })}
+    </script>
+    <script id="breadcrumbs-jsonld" type="application/ld+json">
+    {JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": breadcrumbsList.map((b,i) => ({
+        "@type":"ListItem", "position": i+1, "name": b.name, "item": b.url
+      }))
+    })}
+    </script>
+    <script src="/js/i18n.js" defer></script>
+  </head>
+  <body class="bg-base-100 text-base-content">
+    <header class="p-4 bg-white border-b sticky top-0 z-50">
+      <div class="container flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="header-brand">Кухни Иркутск</div>
+          <nav class="hidden md:flex gap-4 text-sm">
+            <a href="/" class="link link-hover" data-i18n="nav.home">Главная</a>
+            <a href="/kuhni/" class="link link-hover" data-i18n="nav.kuhni">Кухни</a>
+            <a href="#contact" class="link link-hover" data-i18n="nav.contact">Контакты</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-sm hidden sm:block" id="phone">+7 (900) 000‑00‑00</div>
+          <div class="btn-group">
+            <button class="btn btn-ghost btn-sm" data-lang-button="ru">RU</button>
+            <button class="btn btn-ghost btn-sm" data-lang-button="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container py-8">
+      <slot />
+    </main>
+
+    <footer class="p-6 bg-white border-t mt-12">
+      <div class="container grid md:grid-cols-3 gap-4">
+        <div>
+          <div class="font-semibold">Кухни Иркутск</div>
+          <div class="text-sm mt-2" data-i18n="footer.address">г. Иркутск, ул. Примерная, 1</div>
+        </div>
+        <div>
+          <div class="font-semibold" data-i18n="footer.contacts">Контакты</div>
+          <div class="text-sm mt-2">Тел: <a href="tel:+79000000000">+7 (900) 000‑00‑00</a></div>
+        </div>
+        <div>
+          <div class="font-semibold" data-i18n="footer.working">Часы работы</div>
+          <div class="text-sm mt-2" data-i18n="footer.hours">Пн–Пт: 9:00–18:00</div>
+        </div>
+      </div>
+      <div class="container text-sm text-center mt-4">© {new Date().getFullYear()} — Кухни на заказ</div>
+    </footer>
+  </body>
+</html>

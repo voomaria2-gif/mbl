@@ -1,0 +1,13 @@
+---
+const { imageSrc='', imageAlt='', title='', excerpt='', href='#' } = Astro.props;
+---
+<article class="card card-compact w-full bg-base-100 shadow-sm">
+  <figure><img src={imageSrc} alt={imageAlt || title} /></figure>
+  <div class="card-body">
+    <h3 class="card-title text-lg">{title}</h3>
+    <p class="text-sm">{excerpt}</p>
+    <div class="card-actions justify-end">
+      <a href={href} class="btn btn-outline btn-sm">Подробнее</a>
+    </div>
+  </div>
+</article>

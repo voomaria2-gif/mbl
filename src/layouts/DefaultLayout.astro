@@ -1,0 +1,19 @@
+---
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ?? 'Кухни на заказ Иркутск'}</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header phone='+7 (3952) 000-000' />
+    <main class="flex-1"><slot /></main>
+    <Footer companyName="МебельИркутск" address="Иркутск, ул. Примерная, 1" phone="+7 (3952) 000-000" />
+  </body>
+</html>

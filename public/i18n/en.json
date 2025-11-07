@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "home": "Home",
+    "kuhni": "Kitchens",
+    "contact": "Contacts"
+  },
+  "hero": {
+    "title": "Custom kitchens — Irkutsk",
+    "subtitle": "Individual projects, measurement, manufacturing, installation.",
+    "cta": "Order measurement"
+  },
+  "sections": {
+    "categories": "Kitchen categories",
+    "portfolio": "Portfolio",
+    "contact": "Order"
+  },
+  "cat": {
+    "corner": "Corner kitchens",
+    "p": "U-shaped",
+    "island": "With island",
+    "corner.desc": "Optimal space usage for small kitchens.",
+    "p.desc": "Maximum capacity and convenient layout.",
+    "island.desc": "Stylish solution for open layouts."
+  },
+  "minigame": {
+    "title": "Mini-game: choose a kitchen",
+    "color": "Color",
+    "material": "Material",
+    "choose": "Choose"
+  },
+  "form": {
+    "name": "Name",
+    "phone": "Phone",
+    "style": "Preferred style",
+    "send": "Send request"
+  },
+  "footer": {
+    "address": "Irkutsk, Example St. 1",
+    "contacts": "Contacts",
+    "working": "Working hours",
+    "hours": "Mon–Fri: 9:00–18:00"
+  }
+}

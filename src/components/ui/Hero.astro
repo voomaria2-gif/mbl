@@ -1,0 +1,18 @@
+---
+const { title='Кухни на заказ Иркутск', subtitle='Проект под ключ: замер, 3D, установка', ctaText='Заказать замер', ctaHref='/portfolio' } = Astro.props;
+---
+<section class="bg-base-100 py-12">
+  <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
+    <div class="flex-1">
+      <h1 class="text-3xl md:text-4xl font-bold">{title}</h1>
+      <p class="mt-4 text-lg">{subtitle}</p>
+      <div class="mt-6">
+        <a class="btn btn-primary mr-3" href={ctaHref}>{ctaText}</a>
+        <a class="btn btn-ghost" href="tel:+73952000000">Позвонить</a>
+      </div>
+    </div>
+    <div class="w-full md:w-1/2">
+      <img src="/images/projects/placeholder-hero.jpg" alt="Кухни на заказ Иркутск" class="rounded-lg shadow-md" />
+    </div>
+  </div>
+</section>

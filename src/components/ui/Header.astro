@@ -1,0 +1,17 @@
+---
+const { phone } = Astro.props;
+---
+<header class="bg-white shadow-md">
+  <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold">МебельИркутск</a>
+    <nav class="hidden md:flex gap-4">
+      <a href="/kuhni" class="hover:underline">Кухни</a>
+      <a href="/portfolio" class="hover:underline">Портфолио</a>
+      <a href="/contacts" class="hover:underline">Контакты</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a class="btn btn-primary btn-sm" href={"tel:" + phone}>Позвонить</a>
+      <button class="btn btn-ghost btn-sm md:hidden" id="mobileMenuBtn">Меню</button>
+    </div>
+  </div>
+</header>

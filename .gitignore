@@ -1,0 +1,45 @@
+# === Node / npm ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# === Astro build ===
+dist/
+.astro/
+.cache/
+.output/
+
+# === Environment / config ===
+.env
+.env.local
+.env.*.local
+
+# === Editors / system ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+logs/
+*.log
+*.csv
+*.dat
+*.pid
+*.seed
+*.gz
+
+# === Temp ===
+tmp/
+temp/
+*.tmp
+
+# === OS-specific ===
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# === shadcn/ui ===
+components.json

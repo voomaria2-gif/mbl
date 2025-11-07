@@ -1,0 +1,34 @@
+---
+const { companyName, address, phone } = Astro.props;
+---
+<footer class="bg-base-200 text-base-content">
+  <div class="container mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <h3 class="font-bold">{companyName}</h3>
+        <p class="text-sm">{address}</p>
+      </div>
+      <div>
+        <h4 class="font-semibold">Меню</h4>
+        <ul class="text-sm">
+          <li><a href="/kuhni" class="hover:underline">Кухни</a></li>
+          <li><a href="/portfolio" class="hover:underline">Портфолио</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold">Контакты</h4>
+        <p class="text-sm"><a href={"tel:" + phone}>{phone}</a></p>
+      </div>
+    </div>
+    <div class="mt-6 text-xs text-center">© {new Date().getFullYear()} {companyName}. Все права защищены.</div>
+  </div>
+  <script type="application/ld+json">
+  {JSON.stringify({
+    "@context":"https://schema.org",
+    "@type":"HomeAndConstructionBusiness",
+    "name": companyName,
+    "address": { "@type":"PostalAddress", "addressLocality":"Irkutsk", "streetAddress": address },
+    "telephone": phone
+  })}
+  </script>
+</footer>
